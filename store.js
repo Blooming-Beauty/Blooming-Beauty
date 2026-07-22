@@ -6,31 +6,29 @@ const svgImg = (text, c1, c2) =>
 
 const defaultStore = {
   settings:{
-    nameAr:"Blooming Beauty", nameEn:"Blooming Beauty", nameKu:"Blooming Beauty",
-    taglineAr:"منتجات العناية بالبشرة", taglineEn:"For Skincare Products", taglineKu:"بەرهەمەکانی چاودێری پێست",
+    nameAr:"Blooming Beauty", nameEn:"Blooming Beauty",
+    taglineAr:"منتجات العناية بالبشرة", taglineEn:"For Skincare Products",
     aboutAr:"متجر Blooming Beauty يوفر مجموعة مختارة من منتجات العناية بالبشرة مع طلب سريع وسهل عبر واتساب.",
     aboutEn:"Blooming Beauty offers a curated collection of skincare products with fast and easy WhatsApp ordering.",
-    aboutKu:"فرۆشگای Blooming Beauty کۆمەڵەیەکی هەڵبژێردراو لە بەرهەمەکانی چاودێری پێست پێشکەش دەکات، لەگەڵ داواکاریی خێرا و ئاسان لە ڕێگەی واتساپ.",
-    whatsapp:"9647514046506", currencyAr:"د.ع", currencyEn:"IQD", currencyKu:"د.ع",
+    whatsapp:"9647514046506", currencyAr:"د.ع", currencyEn:"IQD",
     primary:"#596077", accent:"#8f96aa", bg:"#f7f8fb",
     logoText:"B", showAds:true, showAbout:true,
     showLanguages:true, showHeader:true, showWhatsAppTop:true, showSearch:true, showCategories:true, showCart:true,
-    offersTitleAr:"عروض مميزة", offersTitleEn:"Featured Offers", offersTitleKu:"ئۆفەری تایبەت",
-    productsTitleAr:"المنتجات", productsTitleEn:"Products", productsTitleKu:"بەرهەمەکان",
-    aboutTitleAr:"من نحن", aboutTitleEn:"About Us", aboutTitleKu:"دەربارەی ئێمە",
-    searchPlaceholderAr:"ابحث عن منتج", searchPlaceholderEn:"Search products", searchPlaceholderKu:"گەڕان بۆ بەرهەم",
-    whatsappLabelAr:"واتساب", whatsappLabelEn:"WhatsApp", whatsappLabelKu:"واتساپ",
+    offersTitleAr:"عروض مميزة", offersTitleEn:"Featured Offers",
+    productsTitleAr:"المنتجات", productsTitleEn:"Products", aboutTitleAr:"من نحن", aboutTitleEn:"About Us",
+    searchPlaceholderAr:"ابحث عن منتج", searchPlaceholderEn:"Search products",
+    whatsappLabelAr:"واتساب", whatsappLabelEn:"WhatsApp",
     fontFamily:"Tahoma", pageWidth:1120, cardRadius:22, productColumnsDesktop:4, productColumnsMobile:2,
     heroNameSize:34, taglineSize:16, sectionTitleSize:22, productNameSize:16,
     adHeight:230, sectionGap:32, backgroundImage:"", backgroundFit:"cover",
     sectionOrder:["ads","products","about"]
   },
   categories:[
-    {id:"all",nameAr:"الكل",nameEn:"All",nameKu:"هەموو",visible:true,sort:0},
-    {id:"skincare",nameAr:"العناية بالبشرة",nameEn:"Skincare",nameKu:"چاودێری پێست",visible:true,sort:1},
-    {id:"haircare",nameAr:"العناية بالشعر",nameEn:"Hair Care",nameKu:"چاودێری قژ",visible:true,sort:2},
-    {id:"bodycare",nameAr:"العناية بالجسم",nameEn:"Body Care",nameKu:"چاودێری جەستە",visible:true,sort:3},
-    {id:"gifts",nameAr:"هدايا",nameEn:"Gifts",nameKu:"دیارییەکان",visible:true,sort:4}
+    {id:"all",nameAr:"الكل",nameEn:"All",visible:true,sort:0},
+    {id:"skincare",nameAr:"العناية بالبشرة",nameEn:"Skincare",visible:true,sort:1},
+    {id:"haircare",nameAr:"العناية بالشعر",nameEn:"Hair Care",visible:true,sort:2},
+    {id:"bodycare",nameAr:"العناية بالجسم",nameEn:"Body Care",visible:true,sort:3},
+    {id:"gifts",nameAr:"هدايا",nameEn:"Gifts",visible:true,sort:4}
   ],
   products:[],
   ads:[]
