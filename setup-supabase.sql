@@ -7,13 +7,16 @@ create table if not exists public.products (
   id uuid primary key default gen_random_uuid(),
   name_ar text not null,
   name_en text not null default '',
+  name_ku text not null default '',
   description_ar text not null default '',
   description_en text not null default '',
+  description_ku text not null default '',
   category text not null default 'all',
   price numeric(12,2) not null default 0 check (price >= 0),
   stock integer not null default 0 check (stock >= 0),
   badge_ar text not null default '',
   badge_en text not null default '',
+  badge_ku text not null default '',
   visible boolean not null default true,
   featured boolean not null default false,
   sort_order integer not null default 0,
@@ -21,6 +24,11 @@ create table if not exists public.products (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Safe Kurdish-language upgrade for projects that already ran an older setup file.
+alter table public.products add column if not exists name_ku text not null default '';
+alter table public.products add column if not exists description_ku text not null default '';
+alter table public.products add column if not exists badge_ku text not null default '';
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),

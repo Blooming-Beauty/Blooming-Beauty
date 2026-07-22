@@ -1,14 +1,16 @@
-let db=loadStore(), cart=loadCart(), lang=localStorage.getItem("blooming_beauty_lang")||"ar";
+let db=loadStore(), cart=loadCart(), lang=["ar","en","ku"].includes(localStorage.getItem("blooming_beauty_lang"))?localStorage.getItem("blooming_beauty_lang"):"ar";
 let activeCategory="all", selectedProduct=null, gallery={images:[],index:0};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
 const T={
- ar:{offers:"عروض مميزة",products:"المنتجات",about:"من نحن",cart:"سلة المشتريات",clearCart:"تفريغ السلة",whatsapp:"فتح واتساب",waNote:"عند الضغط يُفتح واتساب مع وصل الطلب جاهزاً للإرسال.",quantity:"العدد",addToCart:"إضافة إلى السلة",search:"ابحث عن منتج",empty:"لا توجد منتجات حالياً",added:"تمت الإضافة إلى السلة",total:"المجموع",items:"عدد القطع",out:"غير متوفر"},
- en:{offers:"Featured Offers",products:"Products",about:"About Us",cart:"Shopping Cart",clearCart:"Clear Cart",whatsapp:"Open WhatsApp",waNote:"WhatsApp opens with the order receipt ready to send.",quantity:"Quantity",addToCart:"Add to Cart",search:"Search products",empty:"No products available",added:"Added to cart",total:"Total",items:"Items",out:"Out of stock"}
+ ar:{offers:"عروض مميزة",products:"المنتجات",about:"من نحن",cart:"سلة المشتريات",clearCart:"تفريغ السلة",whatsapp:"فتح واتساب",waNote:"عند الضغط يُفتح واتساب مع وصل الطلب جاهزاً للإرسال.",quantity:"العدد",addToCart:"إضافة إلى السلة",search:"ابحث عن منتج",empty:"لا توجد منتجات حالياً",added:"تمت الإضافة إلى السلة",total:"المجموع",items:"عدد القطع",out:"غير متوفر",loadMore:"عرض المزيد",qtyLimit:"الحد الأقصى 100 قطعة لكل عطر",saveCartError:"تعذّر حفظ السلة، امسح بيانات الموقع القديمة",addError:"حدث خطأ أثناء الإضافة للسلة",cartEmpty:"السلة فارغة",supabaseMissing:"أكمل إعداد رابط ومفتاح Supabase أولاً",fullName:"اكتب اسمك الكامل",phone:"اكتب رقم هاتفك",address:"اكتب العنوان (اختياري)",orderSaveError:"سيفتح واتساب، لكن تعذر حفظ الطلب في صفحة الطلبات",cartDisplayError:"تعذّر عرض السلة. أعد تحميل الصفحة.",productsLoadError:"تعذر تحميل المنتجات من السيرفر"},
+ en:{offers:"Featured Offers",products:"Products",about:"About Us",cart:"Shopping Cart",clearCart:"Clear Cart",whatsapp:"Open WhatsApp",waNote:"WhatsApp opens with the order receipt ready to send.",quantity:"Quantity",addToCart:"Add to Cart",search:"Search products",empty:"No products available",added:"Added to cart",total:"Total",items:"Items",out:"Out of stock",loadMore:"Load more",qtyLimit:"Maximum 100 items per product",saveCartError:"Could not save cart. Clear old site data.",addError:"An error occurred while adding to cart",cartEmpty:"Cart is empty",supabaseMissing:"Complete Supabase setup first",fullName:"Enter your full name",phone:"Enter your phone number",address:"Address (optional)",orderSaveError:"WhatsApp will open, but the order could not be saved",cartDisplayError:"Could not display the cart. Reload the page.",productsLoadError:"Could not load products"},
+ ku:{offers:"ئۆفەری تایبەت",products:"بەرهەمەکان",about:"دەربارەی ئێمە",cart:"سەبەتەی کڕین",clearCart:"بەتاڵکردنەوەی سەبەتە",whatsapp:"کردنەوەی واتساپ",waNote:"واتساپ لەگەڵ پسوولەی داواکارییەکە ئامادەی ناردن دەکرێتەوە.",quantity:"ژمارە",addToCart:"زیادکردن بۆ سەبەتە",search:"گەڕان بۆ بەرهەم",empty:"هیچ بەرهەمێک بەردەست نییە",added:"زیادکرا بۆ سەبەتە",total:"کۆی گشتی",items:"ژمارەی پارچەکان",out:"بەردەست نییە",loadMore:"زیاتر پیشان بدە",qtyLimit:"زۆرترین ڕێگەپێدراو ١٠٠ پارچەیە بۆ هەر بەرهەمێک",saveCartError:"نەتوانرا سەبەتە پاشەکەوت بکرێت، داتای کۆنی سایت بسڕەوە",addError:"هەڵەیەک ڕوویدا لە زیادکردن بۆ سەبەتە",cartEmpty:"سەبەتە بەتاڵە",supabaseMissing:"سەرەتا لینکی Supabase و Publishable Key تەواو بکە",fullName:"ناوی تەواوت بنووسە",phone:"ژمارەی مۆبایلەکەت بنووسە",address:"ناونیشان بنووسە (ئارەزوومەندانە)",orderSaveError:"واتساپ دەکرێتەوە، بەڵام نەتوانرا داواکارییەکە پاشەکەوت بکرێت",cartDisplayError:"نەتوانرا سەبەتە پیشان بدرێت. پەڕەکە نوێ بکەرەوە.",productsLoadError:"نەتوانرا بەرهەمەکان لە سێرڤەرەوە بار بکرێن"}
 };
-function tx(k){return T[lang][k]||k}
-function loc(obj,key){return obj[key+(lang==="ar"?"Ar":"En")]||obj[key+"Ar"]||""}
-function currency(){return lang==="ar"?db.settings.currencyAr:db.settings.currencyEn}
+const LANG_SUFFIX={ar:"Ar",en:"En",ku:"Ku"};
+function tx(k){return T[lang]?.[k]||T.ar[k]||k}
+function loc(obj,key){return obj?.[key+(LANG_SUFFIX[lang]||"Ar")]||obj?.[key+"Ar"]||obj?.[key+"En"]||""}
+function currency(){return loc(db.settings,"currency")}
 function applySettings(){
  const st=db.settings;
  document.documentElement.style.setProperty("--primary",st.primary);
@@ -28,18 +30,18 @@ function applySettings(){
  document.body.style.backgroundImage=st.backgroundImage?`linear-gradient(rgba(247,243,238,.88),rgba(247,243,238,.88)),url("${st.backgroundImage}")`:"";
  document.body.style.backgroundSize=st.backgroundFit||"cover";
  document.body.style.backgroundAttachment=st.backgroundImage?"fixed":"";
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
  document.documentElement.lang=lang;
- $("#brandName").textContent=lang==="ar"?st.nameAr:st.nameEn;
- $("#brandTagline").textContent=lang==="ar"?st.taglineAr:st.taglineEn;
+ $("#brandName").textContent=loc(st,"name");
+ $("#brandTagline").textContent=loc(st,"tagline");
  const brandLogo=$("#brandLogo");
  const logoImg=brandLogo.querySelector("img");
- if(logoImg){logoImg.alt=lang==="ar"?(st.nameAr||"Blooming Beauty"):(st.nameEn||"Blooming Beauty");}
+ if(logoImg){logoImg.alt=loc(st,"name")||"Blooming Beauty";}
  else brandLogo.textContent=st.logoText||"إ";
- $("#aboutText").textContent=lang==="ar"?st.aboutAr:st.aboutEn;
- $("#offersTitle").textContent=lang==="ar"?(st.offersTitleAr||tx("offers")):(st.offersTitleEn||tx("offers"));
- $("#productsTitle").textContent=lang==="ar"?(st.productsTitleAr||tx("products")):(st.productsTitleEn||tx("products"));
- $("#aboutTitle").textContent=lang==="ar"?(st.aboutTitleAr||tx("about")):(st.aboutTitleEn||tx("about"));
+ $("#aboutText").textContent=loc(st,"about");
+ $("#offersTitle").textContent=loc(st,"offersTitle")||tx("offers");
+ $("#productsTitle").textContent=loc(st,"productsTitle")||tx("products");
+ $("#aboutTitle").textContent=loc(st,"aboutTitle")||tx("about");
  $("#languageRow").classList.toggle("hidden",st.showLanguages===false);
  $("#heroSection").classList.toggle("hidden",st.showHeader===false);
  $("#whatsappTop").classList.toggle("hidden",st.showWhatsAppTop===false);
@@ -52,12 +54,13 @@ function applySettings(){
  $("#whatsappTop").href=wa;
  const orderButton=$("#whatsappOrder");
  if(orderButton) orderButton.removeAttribute("href");
- $("#whatsappTop").textContent=lang==="ar"?(st.whatsappLabelAr||"واتساب"):(st.whatsappLabelEn||"WhatsApp");
+ $("#whatsappTop").textContent=loc(st,"whatsappLabel")||tx("whatsapp");
  const topButton=$("#whatsappTop");
  if(topButton){topButton.onclick=()=>{topButton.href=wa;};}
  $$('[data-i18n]').forEach(el=>{if(!["offers","products","about"].includes(el.dataset.i18n))el.textContent=tx(el.dataset.i18n)});
- $("#searchInput").placeholder=lang==="ar"?(st.searchPlaceholderAr||tx("search")):(st.searchPlaceholderEn||tx("search"));
+ $("#searchInput").placeholder=loc(st,"searchPlaceholder")||tx("search");
  $("#emptyState").textContent=tx("empty");
+ $("#cartFab").setAttribute("aria-label",tx("cart"));
  $$(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
  const sectionMap={ads:$("#adsSection"),products:$("#productsSection"),about:$("#aboutSection")};
  (st.sectionOrder||["ads","products","about"]).forEach(k=>{if(sectionMap[k])document.querySelector("main").appendChild(sectionMap[k])});
@@ -118,7 +121,7 @@ function renderProducts(reset=true){
  const more=$("#loadMoreProducts");
  if(more){
    more.classList.toggle("hidden",visible.length>=list.length);
-   more.textContent=lang==="ar"?`عرض المزيد (${list.length-visible.length})`:`Load more (${list.length-visible.length})`;
+   more.textContent=`${tx("loadMore")} (${list.length-visible.length})`;
  }
 }
 function loadMoreProducts(){
@@ -195,7 +198,7 @@ function addSelected(){
     if(found) found.qty=inCart+qty;
     else cart.push({id:selectedProduct.id,qty});
     if(!saveCart(cart)){
-      toast(lang==="ar"?"تعذّر حفظ السلة، امسح بيانات الموقع القديمة":"Could not save cart. Clear old site data.");
+      toast(tx("saveCartError"));
       return;
     }
     closeAllOverlays();
@@ -204,7 +207,7 @@ function addSelected(){
   }catch(error){
     console.error("Blooming Beauty add-to-cart failed",error);
     closeAllOverlays();
-    toast(lang==="ar"?"حدث خطأ أثناء الإضافة للسلة":"An error occurred while adding to cart");
+    toast(tx("addError"));
   }finally{
     setTimeout(()=>{addBusy=false},180);
   }
@@ -246,11 +249,13 @@ function renderCart(){
     const receiptLines=cart.map((item,i)=>{
       const p=productsById.get(String(item.id));
       const price=Number(p?.price)||0;
-      return `${i+1}. ${loc(p,"name")}\n${lang==="ar"?"العدد":"Qty"}: ${item.qty} × ${price.toLocaleString()} ${currency()} = ${(price*item.qty).toLocaleString()} ${currency()}`;
+      return `${i+1}. ${loc(p,"name")}\n${tx("quantity")}: ${item.qty} × ${price.toLocaleString()} ${currency()} = ${(price*item.qty).toLocaleString()} ${currency()}`;
     });
-    const receiptText=lang==="ar"
-      ? `وصل طلب من متجر ${db.settings.nameAr||"Blooming Beauty"}\n\n${receiptLines.join("\n\n")}\n\nعدد القطع: ${count}\nالمجموع: ${total.toLocaleString()} ${currency()}`
-      : `Order receipt from ${db.settings.nameEn||"Blooming Beauty"}\n\n${receiptLines.join("\n\n")}\n\nItems: ${count}\nTotal: ${total.toLocaleString()} ${currency()}`;
+    const receiptText=lang==="en"
+      ? `Order receipt from ${loc(db.settings,"name")||"Blooming Beauty"}\n\n${receiptLines.join("\n\n")}\n\nItems: ${count}\nTotal: ${total.toLocaleString()} ${currency()}`
+      : lang==="ku"
+        ? `پسوولەی داواکاری لە فرۆشگای ${loc(db.settings,"name")||"Blooming Beauty"}\n\n${receiptLines.join("\n\n")}\n\nژمارەی پارچەکان: ${count}\nکۆی گشتی: ${total.toLocaleString()} ${currency()}`
+        : `وصل طلب من متجر ${loc(db.settings,"name")||"Blooming Beauty"}\n\n${receiptLines.join("\n\n")}\n\nعدد القطع: ${count}\nالمجموع: ${total.toLocaleString()} ${currency()}`;
     const phone=String(db.settings.whatsapp||"").replace(/\D/g,"");
     const wa=$("#whatsappOrder");
     if(wa){
@@ -258,34 +263,36 @@ function renderCart(){
       wa.removeAttribute("target");
       wa.onclick=async event=>{
         event.preventDefault();
-        if(!cart.length){toast(lang==="ar"?"السلة فارغة":"Cart is empty");return;}
-        if(!window.bloomingBeautyCloud?.ready){toast(lang==="ar"?"أكمل إعداد رابط ومفتاح Supabase أولاً":"Complete Supabase setup first");return;}
+        if(!cart.length){toast(tx("cartEmpty"));return;}
+        if(!window.bloomingBeautyCloud?.ready){toast(tx("supabaseMissing"));return;}
 
-        const customerName=prompt(lang==="ar"?"اكتب اسمك الكامل":"Enter your full name",localStorage.getItem("blooming_beauty_customer_name")||"");
+        const customerName=prompt(tx("fullName"),localStorage.getItem("blooming_beauty_customer_name")||"");
         if(!customerName)return;
-        const customerPhone=prompt(lang==="ar"?"اكتب رقم هاتفك":"Enter your phone number",localStorage.getItem("blooming_beauty_customer_phone")||"");
+        const customerPhone=prompt(tx("phone"),localStorage.getItem("blooming_beauty_customer_phone")||"");
         if(!customerPhone)return;
-        const customerAddress=prompt(lang==="ar"?"اكتب العنوان (اختياري)":"Address (optional)",localStorage.getItem("blooming_beauty_customer_address")||"")||"";
+        const customerAddress=prompt(tx("address"),localStorage.getItem("blooming_beauty_customer_address")||"")||"";
 
         localStorage.setItem("blooming_beauty_customer_name",customerName);
         localStorage.setItem("blooming_beauty_customer_phone",customerPhone);
         localStorage.setItem("blooming_beauty_customer_address",customerAddress);
 
-        const customerBlock=lang==="ar"
-          ? `اسم الزبون: ${customerName}\nرقم الهاتف: ${customerPhone}${customerAddress?`\nالعنوان: ${customerAddress}`:""}`
-          : `Customer: ${customerName}\nPhone: ${customerPhone}${customerAddress?`\nAddress: ${customerAddress}`:""}`;
+        const customerBlock=lang==="en"
+          ? `Customer: ${customerName}\nPhone: ${customerPhone}${customerAddress?`\nAddress: ${customerAddress}`:""}`
+          : lang==="ku"
+            ? `ناوی کڕیار: ${customerName}\nژمارەی مۆبایل: ${customerPhone}${customerAddress?`\nناونیشان: ${customerAddress}`:""}`
+            : `اسم الزبون: ${customerName}\nرقم الهاتف: ${customerPhone}${customerAddress?`\nالعنوان: ${customerAddress}`:""}`;
         const finalReceiptText=`${receiptText}\n\n${customerBlock}`;
         const whatsappUrl=`https://wa.me/${phone}?text=${encodeURIComponent(finalReceiptText)}`;
 
         try{
           wa.setAttribute("aria-busy","true");
-          const items=cart.map(item=>{const p=productsById.get(String(item.id));return {product_id:p.id,name_ar:p.nameAr,name_en:p.nameEn,qty:item.qty,price:Number(p.price)||0,image:p.images?.[0]||""}});
+          const items=cart.map(item=>{const p=productsById.get(String(item.id));return {product_id:p.id,name_ar:p.nameAr,name_en:p.nameEn,name_ku:p.nameKu,qty:item.qty,price:Number(p.price)||0,image:p.images?.[0]||""}});
           await window.bloomingBeautyCloud.createOrder({customer_name:customerName,customer_phone:customerPhone,customer_address:customerAddress,items,total,status:"new",notes:""});
           cart=[];saveCart(cart);renderCart();
           window.location.href=whatsappUrl;
         }catch(error){
           console.error(error);
-          toast(lang==="ar"?"سيفتح واتساب، لكن تعذر حفظ الطلب في صفحة الطلبات":"WhatsApp will open, but the order could not be saved");
+          toast(tx("orderSaveError"));
           window.location.href=whatsappUrl;
         }finally{
           wa.removeAttribute("aria-busy");
@@ -304,7 +311,7 @@ function renderCart(){
   }catch(error){
     console.error("Blooming Beauty cart rendering failed",error);
     const cartItems=$("#cartItems");
-    if(cartItems) cartItems.innerHTML=`<div class="empty">${lang==="ar"?"تعذّر عرض السلة. أعد تحميل الصفحة.":"Could not display the cart. Reload the page."}</div>`;
+    if(cartItems) cartItems.innerHTML=`<div class="empty">${tx("cartDisplayError")}</div>`;
     closeAllOverlays();
   }
 }
@@ -336,7 +343,7 @@ async function initializeStore(){
   closeAllOverlays();$("#cartDrawer").classList.remove("open");
   if(window.bloomingBeautyCloud?.ready){
     try{const [products,config]=await Promise.all([window.bloomingBeautyCloud.getProducts(),window.bloomingBeautyCloud.getSiteConfig()]);db.products=products;if(config){db.settings=Object.assign({},defaultStore.settings,config.settings||{});db.categories=Array.isArray(config.categories)?config.categories:db.categories;db.ads=Array.isArray(config.ads)?config.ads:db.ads;saveStore(db)}}
-    catch(error){console.error("Supabase products load failed",error);toast(lang==="ar"?"تعذر تحميل المنتجات من السيرفر":"Could not load products");}
+    catch(error){console.error("Supabase products load failed",error);toast(tx("productsLoadError"));}
   }
   applySettings();renderCategories();renderProducts();renderAds();renderCart();
 }

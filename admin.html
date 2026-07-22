@@ -65,11 +65,11 @@
 
   <section id="settings" class="tab">
    <form id="settingsForm" class="panel form-grid">
-    <label>اسم الموقع بالعربي<input name="nameAr"></label><label>اسم الموقع بالإنجليزي<input name="nameEn"></label>
-    <label>الوصف القصير بالعربي<input name="taglineAr"></label><label>الوصف القصير بالإنجليزي<input name="taglineEn"></label>
-    <label class="wide">من نحن بالعربي<textarea name="aboutAr"></textarea></label><label class="wide">من نحن بالإنجليزي<textarea name="aboutEn"></textarea></label>
+    <label>اسم الموقع بالعربي<input name="nameAr"></label><label>اسم الموقع بالإنجليزي<input name="nameEn"></label><label>اسم الموقع بالكردي<input name="nameKu"></label>
+    <label>الوصف القصير بالعربي<input name="taglineAr"></label><label>الوصف القصير بالإنجليزي<input name="taglineEn"></label><label>الوصف القصير بالكردي<input name="taglineKu"></label>
+    <label class="wide">من نحن بالعربي<textarea name="aboutAr"></textarea></label><label class="wide">من نحن بالإنجليزي<textarea name="aboutEn"></textarea></label><label class="wide">من نحن بالكردي<textarea name="aboutKu"></textarea></label>
     <label>رقم واتساب الدولي<input name="whatsapp" placeholder="9647514046506"></label><label>رمز الشعار<input name="logoText" maxlength="3"></label>
-    <label>العملة بالعربي<input name="currencyAr"></label><label>العملة بالإنجليزي<input name="currencyEn"></label>
+    <label>العملة بالعربي<input name="currencyAr"></label><label>العملة بالإنجليزي<input name="currencyEn"></label><label>العملة بالكردي<input name="currencyKu"></label>
     <label>اللون الرئيسي<input name="primary" type="color"></label><label>اللون المساعد<input name="accent" type="color"></label><label>لون الخلفية<input name="bg" type="color"></label>
     <label class="check"><input name="showAds" type="checkbox"> إظهار الإعلانات</label><label class="check"><input name="showAbout" type="checkbox"> إظهار من نحن</label>
    </form>
@@ -94,12 +94,12 @@
       <label class="check"><input name="showAds" type="checkbox"> الإعلانات</label>
       <label class="check"><input name="showAbout" type="checkbox"> من نحن</label>
 
-      <h4 class="wide group-title">عناوين الصفحة — عربي وإنجليزي</h4>
-      <label>عنوان الإعلانات عربي<input name="offersTitleAr"></label><label>Offers title English<input name="offersTitleEn"></label>
-      <label>عنوان المنتجات عربي<input name="productsTitleAr"></label><label>Products title English<input name="productsTitleEn"></label>
-      <label>عنوان من نحن عربي<input name="aboutTitleAr"></label><label>About title English<input name="aboutTitleEn"></label>
-      <label>نص البحث عربي<input name="searchPlaceholderAr"></label><label>Search text English<input name="searchPlaceholderEn"></label>
-      <label>زر واتساب عربي<input name="whatsappLabelAr"></label><label>WhatsApp button English<input name="whatsappLabelEn"></label>
+      <h4 class="wide group-title">عناوين الصفحة — عربي وإنجليزي وكردي</h4>
+      <label>عنوان الإعلانات عربي<input name="offersTitleAr"></label><label>Offers title English<input name="offersTitleEn"></label><label>عنوان الإعلانات كردي<input name="offersTitleKu"></label>
+      <label>عنوان المنتجات عربي<input name="productsTitleAr"></label><label>Products title English<input name="productsTitleEn"></label><label>عنوان المنتجات كردي<input name="productsTitleKu"></label>
+      <label>عنوان من نحن عربي<input name="aboutTitleAr"></label><label>About title English<input name="aboutTitleEn"></label><label>عنوان من نحن كردي<input name="aboutTitleKu"></label>
+      <label>نص البحث عربي<input name="searchPlaceholderAr"></label><label>Search text English<input name="searchPlaceholderEn"></label><label>نص البحث كردي<input name="searchPlaceholderKu"></label>
+      <label>زر واتساب عربي<input name="whatsappLabelAr"></label><label>WhatsApp button English<input name="whatsappLabelEn"></label><label>زر واتساب كردي<input name="whatsappLabelKu"></label>
 
       <h4 class="wide group-title">الشكل والأحجام</h4>
       <label>نوع الخط<select name="fontFamily"><option value="Tahoma">Tahoma</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option></select></label>
@@ -133,5 +133,5 @@
 
 <div id="editorModal" class="modal hidden"><div class="modal-card"><button id="closeEditor" class="x">✕</button><h3 id="editorTitle"></h3><form id="editorForm" class="form-grid"></form></div></div>
 <div id="toast" class="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=blooming-20260722"></script><script src="supabase-bridge.js?v=blooming-20260722"></script><script src="store.js?v=blooming-20260722"></script><script src="admin.js?v=blooming-20260722"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=blooming-20260722-ku"></script><script src="supabase-bridge.js?v=blooming-20260722-ku"></script><script src="store.js?v=blooming-20260722-ku"></script><script src="admin.js?v=blooming-20260722-ku"></script>
 </body></html>
